@@ -11,6 +11,7 @@ Para reinstalar, copiar a pasta para `~/.claude/skills/<nome>`.
 | `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/engineering/domain-modeling`) | Definir os termos do projeto (`GLOSSARY.md`) e registrar decisões difíceis (ADRs) |
 | `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/engineering/grill-with-docs`) | Atalho manual `/grill-with-docs`: roda `grilling` + `domain-modeling` |
 | `design-taste-frontend` | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) (`skills/taste-skill`) | Direção de arte anti "cara de IA" para sites e telas |
+| `charles-ux-animation` | [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills) (`skills/charles-ux-animation`) | UX e animação: movimento, transições, feedback, loading, formulários e fluxos (leis de UX) |
 
 ## Dependências
 - `hyperframes` usa a CLI via `npx hyperframes` (Node).

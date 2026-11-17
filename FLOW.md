@@ -1,7 +1,7 @@
 # Flow para construir um site ou software com as skills
 
 ```
-julgamento-ideia → interrogatório + termos (grilling + domain-modeling) → plano → visual e texto (taste) → Superpowers + 21st (construir e ver rodando)
+julgamento-ideia → interrogatório + termos (grilling + domain-modeling) → plano → visual e texto (taste + UX/animação) → Superpowers + 21st (construir e ver rodando)
       → revisar (design, acessibilidade, código, Graphify, security-audit) → publicar → [opcional] LinkedIn (mostrar)
 ```
 
@@ -61,6 +61,7 @@ Antes de codar as telas.
 - **`design-taste-frontend`:** direção de arte baseada em sites premiados: sugere composição, tipografia, paleta e blocos de seção, e depois confere com prints e corrige o que ficou genérico. Serve para site e para telas de app (dashboard, admin). Aplica o que você **já escolheu na etapa 2**, sem perguntar de novo; só pergunta o que ainda não foi decidido.
 - **`frontend-design` + `sem-cara-de-ia`:** conferem se as cores, fontes e layout escolhidos na etapa 2 não ficaram com cara de IA. Se o Claude quiser mudar algo, ele **pergunta antes** e mostra a alternativa, em vez de trocar por conta própria.
 - **21st:** só a parte visual do frontend (React + Tailwind). Precisa de Node (ver `ferramentas/README.md`). No plano grátis são só **2 componentes por dia**: use para o que for mais trabalhoso, não para navbar simples. Pedir: "uma tela de login do 21st", "um hero com cards do 21st". Não cria funcionalidades nem backend.
+- **`charles-ux-animation`:** define o fluxo e o movimento das telas antes de codar: o que anima e o que não anima, durações e curvas (em tokens nomeados), feedback ao clicar, loading e estados otimistas, tamanho dos alvos de toque, formulários que aceitam qualquer formato, passos com progresso visível e tela final de confirmação. Usa a quantidade de animação escolhida na etapa 2.
 - **`design:ux-copy`:** textos de títulos, botões, mensagens de erro. Pedir: "escreve os textos da home".
 - **`li-human`:** passa os textos do site por aqui para não parecerem escritos por IA (tira travessão, palavras típicas de IA etc.).
 - **Canva (opcional):** logo, imagens, banner.
@@ -70,6 +71,7 @@ Antes de codar as telas.
 - **`superpowers:test-driven-development`:** escreve os testes primeiro, onde a tabela acima pede.
 - **`superpowers:systematic-debugging`:** em bug, investiga passo a passo em vez de chutar.
 - **`superpowers:verification-before-completion`:** confere que tudo passa antes de dizer que terminou.
+- **`charles-ux-animation`:** ao codar modal, drawer, popover, toast, botões, formulários, onboarding ou checkout, segue as receitas com valores exatos e respeita `prefers-reduced-motion`.
 - **Decisão nova no meio do caminho:** se surgir algo que não foi combinado, ele volta a perguntar (`grilling`) em vez de decidir sozinho. Termo novo vai para o `GLOSSARY.md`.
 - **Ver rodando:** usar o **Brave** (é o navegador instalado; não tem Chrome). Pedir: "abre o site no Brave e me mostra como ficou no desktop e no celular". O Claude tira o print assim:
   ```
@@ -81,6 +83,7 @@ Antes de codar as telas.
 - **`avaliacao-design`:** roda `design-critique`, `design-system` e `accessibility-review` de uma vez e entrega um relatório só, com contraste calculado, semântica, tokens e ordem de correção. Faz parte desta etapa, mas **também funciona sozinha a qualquer momento**: no meio da construção, depois de mudar o visual, ou em um projeto que já existe. Só avalia, não altera nada; depois você escolhe quais correções aplicar, aos poucos. Pedir: "avaliacao-design" ou "avalie o design".
 - **`design:design-critique`:** crítica do visual (hierarquia, espaçamento, consistência). Pedir: "critica o design da home".
 - **`design:accessibility-review`:** contraste, navegação por teclado, leitor de tela. Pedir: "audita a acessibilidade".
+- **`charles-ux-animation` (modo revisão):** revisa o movimento e o fluxo: tabela com gravidade (quebrado, atrito, acabamento), onde está e como corrigir. Pedir: "revisa a animação e o fluxo do onboarding".
 - **`code-review`:** revisão do código antes do merge. Pedir: `/code-review`.
 - **Graphify:** quando o projeto já tiver um tamanho razoável: "faz o mapa do projeto com o graphify" (ou `/graphify .`).
   - Mostra como as partes se ligam (controller → service → repository). Ver em `graphify-out/graph.html`.

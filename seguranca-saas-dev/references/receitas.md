@@ -54,6 +54,7 @@ O jeito mais comum de invadir um SaaS pequeno é invadir a conta do dono, não o
 - **Link mágico (login por e-mail):** mesmas regras do reset; expira rápido; uso único.
 - **Bloqueio:** prefira rate limit por IP e por conta e atraso progressivo a bloquear a conta de vez (bloqueio permanente vira ataque para trancar o usuário fora).
 - **Convites de equipe:** token de uso único, expira, preso ao e-mail convidado, e o papel vem do convite no servidor, não do formulário.
+- **Ações sensíveis** (trocar e-mail, senha, MFA, dados de recebimento, excluir conta): pedir a senha de novo ou o MFA na hora. Um link por e-mail sozinho não basta para essas ações. Troca de e-mail confirma pelo e-mail novo e avisa o antigo.
 - **Excluir conta:** confirmação explícita, exige reautenticação, apaga ou anonimiza de fato (inclusive em serviços terceiros).
 
 ## 4. Sessão, cookies e JWT
@@ -132,7 +133,8 @@ O jeito mais comum de invadir um SaaS pequeno é invadir a conta do dono, não o
 ## 14. Pagamentos e webhooks
 - Nunca tocar em dado de cartão: use o checkout/elements do provedor (Stripe, Mercado Pago, Asaas, Pagar.me).
 - Preço, plano e desconto vêm do servidor, nunca do front.
-- Liberar o acesso pago pelo **webhook verificado**, não pelo redirecionamento de "sucesso" (que o usuário pode abrir na mão).
+- Liberar o acesso pago só depois de confirmar no servidor: pelo **webhook com assinatura verificada** ou consultando a API do gateway com o id do pagamento. Nunca pelo redirecionamento de "sucesso" (que o usuário pode abrir na mão) nem por `status`/`email` vindos do cliente.
+- URL de webhook difícil de adivinhar ajuda pouco: a proteção é a assinatura.
 - Webhook: verificar assinatura, rejeitar evento antigo, processar de forma idempotente (o mesmo evento pode chegar duas vezes), responder rápido.
 - Credenciais de integração com escopo mínimo, separadas entre teste e produção, rotacionáveis.
 
@@ -147,6 +149,7 @@ O jeito mais comum de invadir um SaaS pequeno é invadir a conta do dono, não o
 
 ## 16. Front-end
 - Tudo que vai para o navegador é público: variáveis `NEXT_PUBLIC_*`, `VITE_*`, `REACT_APP_*`, o bundle JS e os source maps. Nada de segredo ali.
+- **APIs pagas ou privadas nunca são chamadas direto do navegador** (OpenAI/Anthropic, gateway de pagamento com chave secreta, envio de e-mail): o front chama o seu back-end, que confere o usuário, aplica limites e só então chama o serviço.
 - Desligar source maps públicos em produção (ou enviar só para a ferramenta de erros).
 - Checagem de permissão no front é só para a interface; a regra real fica no servidor.
 - Links externos com `rel="noopener noreferrer"`.

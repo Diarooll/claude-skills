@@ -5,7 +5,7 @@ description: Segurança durante o desenvolvimento de qualquer SaaS, do primeiro 
 
 # Segurança no desenvolvimento de SaaS
 
-Use esta skill enquanto CONSTRÓI um SaaS. Para auditar código já pronto, use `security-audit` e `auditoria-lgpd`, se estiverem instaladas.
+Use esta skill enquanto CONSTRÓI um SaaS. Para auditar código já pronto, use `auditoria-seguranca-saas` (ou `security-audit`) e `auditoria-lgpd`, se estiverem instaladas.
 
 ## Arquivos de apoio (leia só o que a tarefa pede)
 - `references/receitas.md`: como fazer cada tema certo (auth, autorização, entrada, upload, API, pagamentos, IA, infra, e-mail, incidentes...).

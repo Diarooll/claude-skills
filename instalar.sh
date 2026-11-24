@@ -32,6 +32,8 @@ instalar_pasta "$REPO/auditoria-lgpd" auditoria-lgpd
 instalar_pasta "$REPO/ideias/julgamento-ideia" julgamento-ideia
 instalar_pasta "$REPO/seguranca" security-audit
 instalar_pasta "$REPO/seguranca-saas-dev" seguranca-saas-dev
+instalar_pasta "$REPO/seguranca-docker" seguranca-docker
+instalar_pasta "$REPO/seguranca-ci-devsecops" seguranca-ci-devsecops
 instalar_pasta "$REPO/auditoria-seguranca-saas" auditoria-seguranca-saas
 instalar_pasta "$REPO/ferramentas/graphify" graphify
 instalar_arquivo "$REPO/avaliacao-design.md" avaliacao-design

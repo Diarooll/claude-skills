@@ -154,6 +154,7 @@ O jeito mais comum de invadir um SaaS pequeno é invadir a conta do dono, não o
 - Checagem de permissão no front é só para a interface; a regra real fica no servidor.
 - Links externos com `rel="noopener noreferrer"`.
 - Scripts de terceiros (analytics, chat) só de fontes confiáveis; cada um é uma porta de entrada. Considere Subresource Integrity em scripts de CDN.
+- **PWA e service worker:** guarde em cache só arquivos estáticos (HTML, CSS, JS, ícones), nunca respostas de API com dados pessoais ou financeiros. Ao sair da conta, limpe caches, IndexedDB e storage.
 
 ## 17. Segredos
 - Variáveis de ambiente ou cofre (GitHub Secrets, Doppler, AWS Secrets Manager, Vault, variáveis da hospedagem). Nunca no repo, no front, em log, em print ou em mensagem para a IA.
@@ -169,6 +170,7 @@ O jeito mais comum de invadir um SaaS pequeno é invadir a conta do dono, não o
 - Antes de instalar: o pacote existe, tem muitos downloads, repo ativo e o nome está certo (cuidado com nomes parecidos e nomes inventados pela IA).
 - GitHub Actions: `permissions:` mínimo (ex.: `contents: read`); fixar actions de terceiros pelo SHA do commit; cuidado com `pull_request_target` (não rode código de PR de estranho com seus segredos).
 - Branch `main` protegida; deploy de produção só a partir dela.
+- Para montar o pipeline completo (etapas, testes de segurança, exemplo de workflow), use a skill `seguranca-ci-devsecops`.
 
 ## 19. Infra, rede e ambientes
 - Banco de dados sem acesso público pela internet (ou com lista de IP e senha forte e SSL); usuário do banco da aplicação sem `DROP`, sem superusuário, sem acesso a outros schemas.
@@ -176,7 +178,8 @@ O jeito mais comum de invadir um SaaS pequeno é invadir a conta do dono, não o
 - Servidor próprio (VPS): só portas 80/443 abertas, SSH com chave (sem senha), sem login root, atualizações automáticas.
 - Contas na nuvem (AWS, GCP): IAM de menor privilégio, sem chave de root, e **alerta de gasto** (um vazamento de chave vira conta de milhares).
 - WAF/CDN na frente (Cloudflare grátis) antes de abrir ao público.
-- Containers: imagem oficial e pequena, não rodar como root, sem segredos na imagem.
+- Containers: imagem oficial e pequena, não rodar como root, sem segredos na imagem. Detalhes na skill `seguranca-docker`.
+- **Vários frameworks ou serviços no mesmo projeto** (ex.: Django + FastAPI): uma única fonte de identidade e de permissões; os outros consultam essa fonte e não criam login próprio. Comunicação interna também autenticada.
 
 ## 20. Domínio, DNS e e-mail
 - Registrador com 2FA e bloqueio de transferência; renovação automática (domínio expirado pode ser comprado por outro).

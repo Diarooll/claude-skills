@@ -1,11 +1,11 @@
 ---
 name: usar-brave
-description: Use Brave (snap) to open sites and take screenshots; Chrome is not installed
+description: Usar o Brave no Mac para abrir sites e tirar prints; Chrome não está instalado
 metadata:
   type: feedback
 ---
 
-Para abrir sites e tirar prints, usar o Brave (`/snap/bin/brave`), não Chrome/Firefox.
+Para abrir sites e tirar prints, usar o Brave, não Chrome/Firefox.
 
 **Why:** o usuário pediu explicitamente; Chrome não está instalado, então `claude-in-chrome` não funciona.
-**How to apply:** `brave --headless --hide-scrollbars --virtual-time-budget=5000 --window-size=390,844 --screenshot=$HOME/<pasta>/x.png <url>`. É snap: salvar em pasta não-oculta da home, depois mover. Fluxo completo em {{REPO}}/FLOW.md.
+**How to apply:** no Mac: `open -a "Brave Browser" <url>` para abrir; print headless com `"/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" --headless --screenshot=<arquivo> --window-size=390,844 <url>`. Quando for preciso configurar algo num site, abrir a página e entregar os textos prontos para colar. Fluxo completo em {{REPO}}/FLOW.md.

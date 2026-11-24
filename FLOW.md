@@ -75,9 +75,9 @@ Antes de codar as telas.
 - **Decisão nova no meio do caminho:** se surgir algo que não foi combinado, ele volta a perguntar (`grilling`) em vez de decidir sozinho. Termo novo vai para o `GLOSSARY.md`.
 - **Ver rodando:** usar o **Brave** (é o navegador instalado; não tem Chrome). Pedir: "abre o site no Brave e me mostra como ficou no desktop e no celular". O Claude tira o print assim:
   ```
-  brave --headless --hide-scrollbars --virtual-time-budget=5000 --window-size=390,844 --screenshot=$HOME/prints/celular.png http://localhost:5173
+  "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" --headless --hide-scrollbars --virtual-time-budget=5000 --window-size=390,844 --screenshot=$HOME/prints/celular.png http://localhost:5173
   ```
-  O Brave é snap: salvar o print numa pasta da home (não em `/tmp` nem em pasta oculta). Use `--window-size=1440,900` para desktop.
+  Crie a pasta `~/prints` antes. Use `--window-size=1440,900` para desktop.
 
 ## 5. Revisão
 - **`avaliacao-design`:** roda `design-critique`, `design-system` e `accessibility-review` de uma vez e entrega um relatório só, com contraste calculado, semântica, tokens e ordem de correção. Faz parte desta etapa, mas **também funciona sozinha a qualquer momento**: no meio da construção, depois de mudar o visual, ou em um projeto que já existe. Só avalia, não altera nada; depois você escolhe quais correções aplicar, aos poucos. Pedir: "avaliacao-design" ou "avalie o design".

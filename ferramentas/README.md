@@ -24,7 +24,7 @@ nvm install --lts
 ```
 
 ## Brave (ver o site rodando)
-Navegador usado para abrir o site e tirar print (não tem Chrome instalado). Instalado via snap (`/snap/bin/brave`).
+Navegador usado para abrir o site e tirar print (não tem Chrome instalado). No Mac: `brew install --cask brave-browser`.
 
 ## Graphify (skill)
 Monta um mapa (grafo) do projeto para o Claude consultar sem reler tudo. Uso: `/graphify .` na pasta do projeto.

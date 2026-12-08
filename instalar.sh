@@ -37,6 +37,7 @@ instalar_pasta "$REPO/seguranca-ci-devsecops" seguranca-ci-devsecops
 instalar_pasta "$REPO/auditoria-seguranca-saas" auditoria-seguranca-saas
 instalar_pasta "$REPO/auditoria-14-falhas" auditoria-14-falhas
 instalar_pasta "$REPO/sites-3d-threejs" sites-3d-threejs
+instalar_pasta "$REPO/design-produto" design-produto
 instalar_pasta "$REPO/ferramentas/graphify" graphify
 instalar_arquivo "$REPO/avaliacao-design.md" avaliacao-design
 instalar_arquivo "$REPO/sem-cara-de-ia.md" sem-cara-de-ia
